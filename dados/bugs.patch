@@ -1,0 +1,280 @@
+diff --git a/src/components/CartItem.jsx b/src/components/CartItem.jsx
+index 77659fc..f897231 100644
+--- a/src/components/CartItem.jsx
++++ b/src/components/CartItem.jsx
+@@ -1,7 +1,7 @@
+ import React, { useState } from "react";
+ import { withRouter } from "../utils/withRouter";
+ import PropTypes from "prop-types";
+-import { isProblemUser } from "../utils/Credentials";
++import { hasBug } from "../utils/Credentials";
+ import { ROUTES } from "../utils/Constants";
+ import { ShoppingCart } from "../utils/shopping-cart";
+ import Button, { BUTTON_SIZES, BUTTON_TYPES } from "./Button";
+@@ -22,7 +22,7 @@ const CartItem = ({ item = undefined, history, showButton = false }) => {
+   const { id, name, desc, price } = item;
+   let linkId = id;
+ 
+-  if (isProblemUser()) {
++  if (hasBug("P5")) {
+     linkId += 1;
+   }
+ 
+diff --git a/src/components/DrawerMenu.jsx b/src/components/DrawerMenu.jsx
+index 6caa43a..f4edc4d 100644
+--- a/src/components/DrawerMenu.jsx
++++ b/src/components/DrawerMenu.jsx
+@@ -5,7 +5,7 @@ import { slide as Menu } from "react-burger-menu";
+ import { ShoppingCart } from "../utils/shopping-cart";
+ import { ROUTES } from "../utils/Constants";
+ import {
+-  isProblemUser,
++  hasBug,
+   isVisualUser,
+   removeCredentials,
+ } from "../utils/Credentials";
+@@ -21,7 +21,7 @@ const DrawerMenu = ({ history }) => {
+     // Wipe out our shopping cart now
+     ShoppingCart.resetCart();
+   };
+-  const aboutLink = isProblemUser()
++  const aboutLink = hasBug("P9")
+     ? "https://saucelabs.com/error/404"
+     : "https://saucelabs.com/";
+   const isVisualFailure = isVisualUser();
+diff --git a/src/components/InventoryListItem.jsx b/src/components/InventoryListItem.jsx
+index c6e4efa..eacd4cf 100644
+--- a/src/components/InventoryListItem.jsx
++++ b/src/components/InventoryListItem.jsx
+@@ -2,7 +2,7 @@ import React, { useState } from "react";
+ import { withRouter } from "../utils/withRouter";
+ import PropTypes from "prop-types";
+ import { ShoppingCart } from "../utils/shopping-cart";
+-import { isErrorUser, isProblemUser } from "../utils/Credentials";
++import { hasBug } from "../utils/Credentials";
+ import "./InventoryListItem.css";
+ import { ROUTES } from "../utils/Constants";
+ import Button, { BUTTON_SIZES, BUTTON_TYPES } from "./Button";
+@@ -31,12 +31,12 @@ const InventoryListItem = (props) => {
+    */
+   /* istanbul ignore next */
+   const addToCart = (itemId) => {
+-    if (isProblemUser()) {
++    if (hasBug("P3")) {
+       // Bail out now, don't add to cart if the item ID is odd
+       if (itemId % 2 === 1) {
+         return;
+       }
+-    } else if (isErrorUser()) {
++    } else if (hasBug("E2")) {
+       // Throw an exception. This will be reported to Backtrace
+       if (itemId % 2 === 1) {
+         throw new Error("Failed to add item to the cart.");
+@@ -55,12 +55,12 @@ const InventoryListItem = (props) => {
+    */
+   /* istanbul ignore next */
+   const removeFromCart = (itemId) => {
+-    if (isProblemUser()) {
++    if (hasBug("P4")) {
+       // Bail out now, don't remove from cart if the item ID is even
+       if (itemId % 2 === 0) {
+         return;
+       }
+-    } else if (isErrorUser()) {
++    } else if (hasBug("E3")) {
+       // Throw an exception. This will be reported to Backtrace
+       if (itemId % 2 === 0) {
+         throw new Error("Failed to remove item from cart.");
+@@ -71,7 +71,7 @@ const InventoryListItem = (props) => {
+     setItemInCart(false);
+   };
+   let linkId = id;
+-  if (isProblemUser()) {
++  if (hasBug("P5")) {
+     linkId += 1;
+   }
+   const itemLink = `${ROUTES.INVENTORY_LIST}?id=${linkId}`;
+diff --git a/src/pages/CheckOutStepOne.jsx b/src/pages/CheckOutStepOne.jsx
+index a77ccce..959b261 100644
+--- a/src/pages/CheckOutStepOne.jsx
++++ b/src/pages/CheckOutStepOne.jsx
+@@ -1,7 +1,7 @@
+ import React, { useState } from "react";
+ import { withRouter } from "../utils/withRouter";
+ import PropTypes from "prop-types";
+-import { isProblemUser, isErrorUser } from "../utils/Credentials";
++import { hasBug } from "../utils/Credentials";
+ import { ROUTES } from "../utils/Constants";
+ import SwagLabsFooter from "../components/Footer";
+ import HeaderContainer from "../components/HeaderContainer";
+@@ -23,10 +23,10 @@ const CheckOutStepOne = ({ history }) => {
+     setFirstName(evt.target.value);
+   };
+   const handleLastNameChange = (evt) => {
+-    if (isProblemUser()) {
++    if (hasBug("P6")) {
+       // Overwrite the firstname also
+       return setFirstName(evt.target.value);
+-    } else if (isErrorUser()) {
++    } else if (hasBug("E5")) {
+       // Fail here with TypeError. This will be reported to Backtrace
+       return setLastName(evt.totallyUndefined.value);
+     }
+@@ -44,7 +44,7 @@ const CheckOutStepOne = ({ history }) => {
+     }
+ 
+     // Allow to pass for error_user without lastName, as it is impossible to set (errors are thrown)
+-    if (!lastName && !isErrorUser()) {
++    if (!lastName && !hasBug("E6")) {
+       return setError("Last Name is required");
+     }
+ 
+diff --git a/src/pages/CheckOutStepTwo.jsx b/src/pages/CheckOutStepTwo.jsx
+index 76dfd55..6c3e0cf 100644
+--- a/src/pages/CheckOutStepTwo.jsx
++++ b/src/pages/CheckOutStepTwo.jsx
+@@ -1,7 +1,7 @@
+ import React from "react";
+ import { withRouter } from "../utils/withRouter";
+ import PropTypes from "prop-types";
+-import { isErrorUser, isProblemUser } from "../utils/Credentials";
++import { hasBug } from "../utils/Credentials";
+ import { ROUTES } from "../utils/Constants";
+ import { ShoppingCart } from "../utils/shopping-cart";
+ import { InventoryData } from "../utils/InventoryData";
+@@ -16,9 +16,9 @@ const CheckOutStepTwo = ({ history, location }) => {
+   const clearCart = () => {
+     /* istanbul ignore else */
+     // No cart clear on order complete for the problem user
+-    if (isProblemUser()) {
++    if (hasBug("P8")) {
+       return;
+-    } else if (isErrorUser()) {
++    } else if (hasBug("E7")) {
+       // An unfortunate typo! This will be reported to Backtrace
+       ShoppingCart.cesetRart();
+       return;
+@@ -30,7 +30,7 @@ const CheckOutStepTwo = ({ history, location }) => {
+   const contents = ShoppingCart.getCartContents();
+   const { orderTotal, orderTax, orderGrandTotal } = calculateOrderTotals(
+     contents,
+-    { doublePrices: isProblemUser() },
++    { doublePrices: hasBug("P7") },
+   );
+ 
+   return (
+diff --git a/src/pages/Inventory.jsx b/src/pages/Inventory.jsx
+index a2ba00c..aac16e0 100644
+--- a/src/pages/Inventory.jsx
++++ b/src/pages/Inventory.jsx
+@@ -1,9 +1,8 @@
+ import React, { useState } from "react";
+ import { withRouter } from "../utils/withRouter";
+ import {
+-  isErrorUser,
++  hasBug,
+   isPerformanceGlitchUser,
+-  isProblemUser,
+   isVisualUser,
+ } from "../utils/Credentials";
+ import InventoryListItem from "../components/InventoryListItem";
+@@ -44,11 +43,11 @@ const Inventory = ({ data }) => {
+    */
+   /* istanbul ignore next */
+   const sortByOption = (event) => {
+-    if (isProblemUser()) {
++    if (hasBug("P2")) {
+       // Bail out now if we're problem user so that we have a behaviour which is broken in Chrome only for sort.
+       // select option onclick is not supported in Chrome but works in IE and FF
+       return;
+-    } else if (isErrorUser()) {
++    } else if (hasBug("E1")) {
+       // Send an error with custom attributes to Backtrace
+       BacktraceClient.instance.send("Sorting is broken!", {
+         sortOption: event.target.value,
+@@ -113,13 +112,13 @@ const Inventory = ({ data }) => {
+                       key={item.id}
+                       id={item.id}
+                       image_url={
+-                        isProblemUser() || (isVisualFailure && i === 0)
++                        hasBug("P1") || ((isVisualFailure || hasBug("V1")) && i === 0)
+                           ? "sl-404.jpg"
+                           : item.image_url
+                       }
+                       name={item.name}
+                       desc={item.desc}
+-                      price={isVisualFailure ? randomPrice() : item.price}
++                      price={isVisualFailure || hasBug("V2") ? randomPrice() : item.price}
+                       isTextAlignRight={isVisualFailure && i > 1 && i < 4}
+                       missAlignButton={isVisualFailure && i === 5}
+                     />
+diff --git a/src/pages/InventoryItem.jsx b/src/pages/InventoryItem.jsx
+index e7130c2..2243d35 100644
+--- a/src/pages/InventoryItem.jsx
++++ b/src/pages/InventoryItem.jsx
+@@ -1,6 +1,6 @@
+ import React, { useEffect, useState } from "react";
+ import { withRouter } from "../utils/withRouter";
+-import { isProblemUser, isErrorUser } from "../utils/Credentials";
++import { hasBug } from "../utils/Credentials";
+ import { ROUTES } from "../utils/Constants";
+ import { ShoppingCart } from "../utils/shopping-cart";
+ import { InventoryData } from "../utils/InventoryData";
+@@ -68,12 +68,12 @@ const InventoryItem = (props) => {
+    */
+   /* istanbul ignore next */
+   const addToCart = (itemId) => {
+-    if (isProblemUser()) {
++    if (hasBug("P3")) {
+       // Bail out now, don't add to cart if the item ID is odd
+       if (itemId % 2 === 1) {
+         return;
+       }
+-    } else if (isErrorUser()) {
++    } else if (hasBug("E2")) {
+       // Throw an exception. This will be reported to Backtrace
+       if (itemId % 2 === 1) {
+         throw new Error("Failed to add item to the cart.");
+@@ -92,12 +92,12 @@ const InventoryItem = (props) => {
+    */
+   /* istanbul ignore next */
+   const removeFromCart = (itemId) => {
+-    if (isProblemUser()) {
++    if (hasBug("P4")) {
+       // Bail out now, don't remove from cart if the item ID is even
+       if (itemId % 2 === 0) {
+         return;
+       }
+-    } else if (isErrorUser()) {
++    } else if (hasBug("E3")) {
+       // Throw an exception. This will be reported to Backtrace
+       if (itemId % 2 === 0) {
+         throw new Error("Failed to remove item from cart.");
+@@ -193,7 +193,7 @@ const InventoryItem = (props) => {
+                     </div>
+                   }
+                 >
+-                  {!isErrorUser() ? (
++                  {!hasBug("E4") ? (
+                     <div
+                       className="inventory_details_desc large_size"
+                       data-test="inventory-item-desc"
+diff --git a/src/utils/Credentials.js b/src/utils/Credentials.js
+index 55fd787..e5ec1ac 100644
+--- a/src/utils/Credentials.js
++++ b/src/utils/Credentials.js
+@@ -103,3 +103,14 @@ export function isLoggedIn() {
+ export function isVisualUser() {
+   return Cookies.get(SESSION_USERNAME) === "visual_user";
+ }
++
++/**
++ * Check if a single planted bug is switched on
++ *
++ * @param {string} id
++ *
++ * @return {boolean}
++ */
++export function hasBug(id) {
++  return window.localStorage.getItem("bug") === id;
++}

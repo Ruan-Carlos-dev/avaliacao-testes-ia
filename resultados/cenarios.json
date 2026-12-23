@@ -1,0 +1,1280 @@
+{
+  "modelo": "claude-opus-5-6 (pelo Claude Code)",
+  "data": "2026-12-23T13:15:09.037Z",
+  "tokens": {
+    "input_tokens": 3764,
+    "output_tokens": 21170
+  },
+  "cenarios": [
+    {
+      "titulo": "Catálogo mostra os seis produtos com nome e descrição",
+      "criterios": [
+        "CA01"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Então vejo 6 produtos na página",
+        "E vejo o produto \"Backpack\" na página",
+        "E vejo o produto \"Bike Light\" na página",
+        "E vejo o produto \"Bolt T-Shirt\" na página",
+        "E vejo o produto \"Fleece Jacket\" na página",
+        "E vejo o produto \"Onesie\" na página",
+        "E vejo o produto \"Red T-Shirt\" na página",
+        "E a descrição do produto \"Backpack\" aparece",
+        "E a descrição do produto \"Bike Light\" aparece",
+        "E a descrição do produto \"Bolt T-Shirt\" aparece",
+        "E a descrição do produto \"Fleece Jacket\" aparece",
+        "E a descrição do produto \"Onesie\" aparece",
+        "E a descrição do produto \"Red T-Shirt\" aparece"
+      ]
+    },
+    {
+      "titulo": "Cada produto do catálogo tem a sua própria imagem",
+      "criterios": [
+        "CA01"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Então a imagem do produto \"Backpack\" é a dele",
+        "E a imagem do produto \"Bike Light\" é a dele",
+        "E a imagem do produto \"Bolt T-Shirt\" é a dele",
+        "E a imagem do produto \"Fleece Jacket\" é a dele",
+        "E a imagem do produto \"Onesie\" é a dele",
+        "E a imagem do produto \"Red T-Shirt\" é a dele"
+      ]
+    },
+    {
+      "titulo": "Catálogo mostra o preço correto de cada produto",
+      "criterios": [
+        "CA01",
+        "CA11"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Então o preço do produto \"Backpack\" é \"$29.99\"",
+        "E o preço do produto \"Bike Light\" é \"$9.99\"",
+        "E o preço do produto \"Bolt T-Shirt\" é \"$15.99\"",
+        "E o preço do produto \"Fleece Jacket\" é \"$49.99\"",
+        "E o preço do produto \"Onesie\" é \"$7.99\"",
+        "E o preço do produto \"Red T-Shirt\" é \"$15.99\""
+      ]
+    },
+    {
+      "titulo": "Catálogo abre ordenado por nome de A a Z",
+      "criterios": [
+        "CA02"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Então o primeiro produto da lista é \"Backpack\"",
+        "E o produto \"Backpack\" aparece antes de \"Bike Light\"",
+        "E o produto \"Bike Light\" aparece antes de \"Bolt T-Shirt\"",
+        "E o produto \"Bolt T-Shirt\" aparece antes de \"Fleece Jacket\"",
+        "E o produto \"Fleece Jacket\" aparece antes de \"Onesie\"",
+        "E o produto \"Onesie\" aparece antes de \"Red T-Shirt\"",
+        "E o último produto da lista é \"Red T-Shirt\""
+      ]
+    },
+    {
+      "titulo": "Ordenar por nome de Z a A",
+      "criterios": [
+        "CA03"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando ordeno o catálogo por \"Name (Z to A)\"",
+        "Então vejo 6 produtos na página",
+        "E o primeiro produto da lista é \"Red T-Shirt\"",
+        "E o produto \"Red T-Shirt\" aparece antes de \"Onesie\"",
+        "E o produto \"Onesie\" aparece antes de \"Fleece Jacket\"",
+        "E o produto \"Fleece Jacket\" aparece antes de \"Bolt T-Shirt\"",
+        "E o produto \"Bolt T-Shirt\" aparece antes de \"Bike Light\"",
+        "E o produto \"Bike Light\" aparece antes de \"Backpack\"",
+        "E o último produto da lista é \"Backpack\""
+      ]
+    },
+    {
+      "titulo": "Voltar a ordenar por nome de A a Z depois de outra ordenação",
+      "criterios": [
+        "CA03"
+      ],
+      "passos": [
+        "Dado ordeno o catálogo por \"Price (high to low)\"",
+        "E o primeiro produto da lista é \"Fleece Jacket\"",
+        "Quando ordeno o catálogo por \"Name (A to Z)\"",
+        "Então vejo 6 produtos na página",
+        "E o primeiro produto da lista é \"Backpack\"",
+        "E o produto \"Backpack\" aparece antes de \"Bike Light\"",
+        "E o produto \"Bike Light\" aparece antes de \"Bolt T-Shirt\"",
+        "E o produto \"Bolt T-Shirt\" aparece antes de \"Fleece Jacket\"",
+        "E o produto \"Fleece Jacket\" aparece antes de \"Onesie\"",
+        "E o produto \"Onesie\" aparece antes de \"Red T-Shirt\"",
+        "E o último produto da lista é \"Red T-Shirt\""
+      ]
+    },
+    {
+      "titulo": "Ordenar por preço do menor para o maior, sem exigir ordem entre preços iguais",
+      "criterios": [
+        "CA03"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando ordeno o catálogo por \"Price (low to high)\"",
+        "Então vejo 6 produtos na página",
+        "E o primeiro produto da lista é \"Onesie\"",
+        "E o produto \"Onesie\" aparece antes de \"Bike Light\"",
+        "E o produto \"Bike Light\" aparece antes de \"Bolt T-Shirt\"",
+        "E o produto \"Bike Light\" aparece antes de \"Red T-Shirt\"",
+        "E o produto \"Bolt T-Shirt\" aparece antes de \"Backpack\"",
+        "E o produto \"Red T-Shirt\" aparece antes de \"Backpack\"",
+        "E o produto \"Backpack\" aparece antes de \"Fleece Jacket\"",
+        "E o último produto da lista é \"Fleece Jacket\""
+      ]
+    },
+    {
+      "titulo": "Ordenar por preço do maior para o menor, sem exigir ordem entre preços iguais",
+      "criterios": [
+        "CA03"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando ordeno o catálogo por \"Price (high to low)\"",
+        "Então vejo 6 produtos na página",
+        "E o primeiro produto da lista é \"Fleece Jacket\"",
+        "E o produto \"Fleece Jacket\" aparece antes de \"Backpack\"",
+        "E o produto \"Backpack\" aparece antes de \"Bolt T-Shirt\"",
+        "E o produto \"Backpack\" aparece antes de \"Red T-Shirt\"",
+        "E o produto \"Bolt T-Shirt\" aparece antes de \"Bike Light\"",
+        "E o produto \"Red T-Shirt\" aparece antes de \"Bike Light\"",
+        "E o produto \"Bike Light\" aparece antes de \"Onesie\"",
+        "E o último produto da lista é \"Onesie\""
+      ]
+    },
+    {
+      "titulo": "Ordenar não troca preços, imagens nem o produto adicionado",
+      "criterios": [
+        "CA01",
+        "CA03",
+        "CA07",
+        "CA11"
+      ],
+      "passos": [
+        "Dado ordeno o catálogo por \"Name (Z to A)\"",
+        "Então o preço do produto \"Backpack\" é \"$29.99\"",
+        "E o preço do produto \"Onesie\" é \"$7.99\"",
+        "E a imagem do produto \"Backpack\" é a dele",
+        "E a imagem do produto \"Red T-Shirt\" é a dele",
+        "Quando clico em \"Add to cart\" no produto \"Red T-Shirt\"",
+        "Então o botão do produto \"Red T-Shirt\" é \"Remove\"",
+        "E o botão do produto \"Backpack\" é \"Add to cart\"",
+        "Quando abro o carrinho",
+        "Então vejo 1 produtos na página",
+        "E vejo o produto \"Red T-Shirt\" na página"
+      ]
+    },
+    {
+      "titulo": "Detalhe da Backpack aberto pelo nome",
+      "criterios": [
+        "CA04",
+        "CA05",
+        "CA11"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Backpack\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Backpack\" na página",
+        "E a descrição do produto \"Backpack\" aparece",
+        "E o preço do produto \"Backpack\" é \"$29.99\"",
+        "E a imagem do produto \"Backpack\" é a dele"
+      ]
+    },
+    {
+      "titulo": "Detalhe da Bike Light aberto pelo nome",
+      "criterios": [
+        "CA04",
+        "CA05",
+        "CA11"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Bike Light\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Bike Light\" na página",
+        "E a descrição do produto \"Bike Light\" aparece",
+        "E o preço do produto \"Bike Light\" é \"$9.99\"",
+        "E a imagem do produto \"Bike Light\" é a dele"
+      ]
+    },
+    {
+      "titulo": "Detalhe da Bolt T-Shirt aberto pelo nome",
+      "criterios": [
+        "CA04",
+        "CA05",
+        "CA11"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Bolt T-Shirt\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Bolt T-Shirt\" na página",
+        "E a descrição do produto \"Bolt T-Shirt\" aparece",
+        "E o preço do produto \"Bolt T-Shirt\" é \"$15.99\"",
+        "E a imagem do produto \"Bolt T-Shirt\" é a dele"
+      ]
+    },
+    {
+      "titulo": "Detalhe da Fleece Jacket aberto pelo nome",
+      "criterios": [
+        "CA04",
+        "CA05",
+        "CA11"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Fleece Jacket\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Fleece Jacket\" na página",
+        "E a descrição do produto \"Fleece Jacket\" aparece",
+        "E o preço do produto \"Fleece Jacket\" é \"$49.99\"",
+        "E a imagem do produto \"Fleece Jacket\" é a dele"
+      ]
+    },
+    {
+      "titulo": "Detalhe do Onesie aberto pelo nome",
+      "criterios": [
+        "CA04",
+        "CA05",
+        "CA11"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Onesie\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Onesie\" na página",
+        "E a descrição do produto \"Onesie\" aparece",
+        "E o preço do produto \"Onesie\" é \"$7.99\"",
+        "E a imagem do produto \"Onesie\" é a dele"
+      ]
+    },
+    {
+      "titulo": "Detalhe da Red T-Shirt aberto pelo nome",
+      "criterios": [
+        "CA04",
+        "CA05",
+        "CA11"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Red T-Shirt\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Red T-Shirt\" na página",
+        "E a descrição do produto \"Red T-Shirt\" aparece",
+        "E o preço do produto \"Red T-Shirt\" é \"$15.99\"",
+        "E a imagem do produto \"Red T-Shirt\" é a dele"
+      ]
+    },
+    {
+      "titulo": "Imagem da Backpack abre o detalhe dela",
+      "criterios": [
+        "CA04"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Backpack\" pela imagem",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Backpack\" na página"
+      ]
+    },
+    {
+      "titulo": "Imagem da Bike Light abre o detalhe dela",
+      "criterios": [
+        "CA04"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Bike Light\" pela imagem",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Bike Light\" na página"
+      ]
+    },
+    {
+      "titulo": "Imagem da Bolt T-Shirt abre o detalhe dela",
+      "criterios": [
+        "CA04"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Bolt T-Shirt\" pela imagem",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Bolt T-Shirt\" na página"
+      ]
+    },
+    {
+      "titulo": "Imagem da Fleece Jacket abre o detalhe dela",
+      "criterios": [
+        "CA04"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Fleece Jacket\" pela imagem",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Fleece Jacket\" na página"
+      ]
+    },
+    {
+      "titulo": "Imagem do Onesie abre o detalhe dele",
+      "criterios": [
+        "CA04"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Onesie\" pela imagem",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Onesie\" na página"
+      ]
+    },
+    {
+      "titulo": "Imagem da Red T-Shirt abre o detalhe dela",
+      "criterios": [
+        "CA04"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Quando abro o detalhe de \"Red T-Shirt\" pela imagem",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Red T-Shirt\" na página"
+      ]
+    },
+    {
+      "titulo": "Back to products volta do detalhe ao catálogo",
+      "criterios": [
+        "CA06"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Onesie\" pelo nome",
+        "E estou na página \"detalhe do produto\"",
+        "Quando clico em \"Back to products\"",
+        "Então estou na página \"catálogo\"",
+        "E vejo 6 produtos na página"
+      ]
+    },
+    {
+      "titulo": "Back to products volta ao catálogo quando o detalhe foi aberto pelo carrinho",
+      "criterios": [
+        "CA06",
+        "CA10"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Bike Light\"",
+        "E abro o carrinho",
+        "E abro o detalhe de \"Bike Light\" pelo nome",
+        "E estou na página \"detalhe do produto\"",
+        "Quando clico em \"Back to products\"",
+        "Então estou na página \"catálogo\"",
+        "E vejo 6 produtos na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Backpack pelo catálogo",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado o botão do produto \"Backpack\" é \"Add to cart\"",
+        "Quando clico em \"Add to cart\" no produto \"Backpack\"",
+        "Então o botão do produto \"Backpack\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Backpack\"",
+        "Então o botão do produto \"Backpack\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Backpack\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Bike Light pelo catálogo",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado o botão do produto \"Bike Light\" é \"Add to cart\"",
+        "Quando clico em \"Add to cart\" no produto \"Bike Light\"",
+        "Então o botão do produto \"Bike Light\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Bike Light\"",
+        "Então o botão do produto \"Bike Light\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Bike Light\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Bolt T-Shirt pelo catálogo",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado o botão do produto \"Bolt T-Shirt\" é \"Add to cart\"",
+        "Quando clico em \"Add to cart\" no produto \"Bolt T-Shirt\"",
+        "Então o botão do produto \"Bolt T-Shirt\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Bolt T-Shirt\"",
+        "Então o botão do produto \"Bolt T-Shirt\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Bolt T-Shirt\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Fleece Jacket pelo catálogo",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado o botão do produto \"Fleece Jacket\" é \"Add to cart\"",
+        "Quando clico em \"Add to cart\" no produto \"Fleece Jacket\"",
+        "Então o botão do produto \"Fleece Jacket\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Fleece Jacket\"",
+        "Então o botão do produto \"Fleece Jacket\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Fleece Jacket\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover o Onesie pelo catálogo",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado o botão do produto \"Onesie\" é \"Add to cart\"",
+        "Quando clico em \"Add to cart\" no produto \"Onesie\"",
+        "Então o botão do produto \"Onesie\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Onesie\"",
+        "Então o botão do produto \"Onesie\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Onesie\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Red T-Shirt pelo catálogo",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado o botão do produto \"Red T-Shirt\" é \"Add to cart\"",
+        "Quando clico em \"Add to cart\" no produto \"Red T-Shirt\"",
+        "Então o botão do produto \"Red T-Shirt\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Red T-Shirt\"",
+        "Então o botão do produto \"Red T-Shirt\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Red T-Shirt\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Backpack pelo detalhe",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Backpack\" pelo nome",
+        "Quando clico em \"Add to cart\" no produto \"Backpack\"",
+        "Então o botão do produto \"Backpack\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Backpack\"",
+        "Então o botão do produto \"Backpack\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Backpack\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Bike Light pelo detalhe",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Bike Light\" pelo nome",
+        "Quando clico em \"Add to cart\" no produto \"Bike Light\"",
+        "Então o botão do produto \"Bike Light\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Bike Light\"",
+        "Então o botão do produto \"Bike Light\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Bike Light\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Bolt T-Shirt pelo detalhe",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Bolt T-Shirt\" pelo nome",
+        "Quando clico em \"Add to cart\" no produto \"Bolt T-Shirt\"",
+        "Então o botão do produto \"Bolt T-Shirt\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Bolt T-Shirt\"",
+        "Então o botão do produto \"Bolt T-Shirt\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Bolt T-Shirt\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Fleece Jacket pelo detalhe",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Fleece Jacket\" pelo nome",
+        "Quando clico em \"Add to cart\" no produto \"Fleece Jacket\"",
+        "Então o botão do produto \"Fleece Jacket\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Fleece Jacket\"",
+        "Então o botão do produto \"Fleece Jacket\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Fleece Jacket\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover o Onesie pelo detalhe",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Onesie\" pelo nome",
+        "Quando clico em \"Add to cart\" no produto \"Onesie\"",
+        "Então o botão do produto \"Onesie\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Onesie\"",
+        "Então o botão do produto \"Onesie\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Onesie\" na página"
+      ]
+    },
+    {
+      "titulo": "Adicionar e remover a Red T-Shirt pelo detalhe",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Red T-Shirt\" pelo nome",
+        "Quando clico em \"Add to cart\" no produto \"Red T-Shirt\"",
+        "Então o botão do produto \"Red T-Shirt\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando clico em \"Remove\" no produto \"Red T-Shirt\"",
+        "Então o botão do produto \"Red T-Shirt\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então não vejo o produto \"Red T-Shirt\" na página"
+      ]
+    },
+    {
+      "titulo": "Backpack adicionada pelo catálogo aparece no carrinho e é removida por ele",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09",
+        "CA10",
+        "CA11"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "Quando abro o carrinho",
+        "Então estou na página \"carrinho\"",
+        "E vejo 1 produtos na página",
+        "E vejo o produto \"Backpack\" na página",
+        "E a descrição do produto \"Backpack\" aparece",
+        "E o preço do produto \"Backpack\" é \"$29.99\"",
+        "Quando clico em \"Remove\" no produto \"Backpack\"",
+        "Então não vejo o produto \"Backpack\" na página",
+        "E o ícone do carrinho não mostra número"
+      ]
+    },
+    {
+      "titulo": "Bike Light adicionada pelo catálogo aparece no carrinho e é removida por ele",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09",
+        "CA10",
+        "CA11"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Bike Light\"",
+        "Quando abro o carrinho",
+        "Então estou na página \"carrinho\"",
+        "E vejo 1 produtos na página",
+        "E vejo o produto \"Bike Light\" na página",
+        "E a descrição do produto \"Bike Light\" aparece",
+        "E o preço do produto \"Bike Light\" é \"$9.99\"",
+        "Quando clico em \"Remove\" no produto \"Bike Light\"",
+        "Então não vejo o produto \"Bike Light\" na página",
+        "E o ícone do carrinho não mostra número"
+      ]
+    },
+    {
+      "titulo": "Bolt T-Shirt adicionada pelo catálogo aparece no carrinho e é removida por ele",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09",
+        "CA10",
+        "CA11"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Bolt T-Shirt\"",
+        "Quando abro o carrinho",
+        "Então estou na página \"carrinho\"",
+        "E vejo 1 produtos na página",
+        "E vejo o produto \"Bolt T-Shirt\" na página",
+        "E a descrição do produto \"Bolt T-Shirt\" aparece",
+        "E o preço do produto \"Bolt T-Shirt\" é \"$15.99\"",
+        "Quando clico em \"Remove\" no produto \"Bolt T-Shirt\"",
+        "Então não vejo o produto \"Bolt T-Shirt\" na página",
+        "E o ícone do carrinho não mostra número"
+      ]
+    },
+    {
+      "titulo": "Fleece Jacket adicionada pelo catálogo aparece no carrinho e é removida por ele",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09",
+        "CA10",
+        "CA11"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Fleece Jacket\"",
+        "Quando abro o carrinho",
+        "Então estou na página \"carrinho\"",
+        "E vejo 1 produtos na página",
+        "E vejo o produto \"Fleece Jacket\" na página",
+        "E a descrição do produto \"Fleece Jacket\" aparece",
+        "E o preço do produto \"Fleece Jacket\" é \"$49.99\"",
+        "Quando clico em \"Remove\" no produto \"Fleece Jacket\"",
+        "Então não vejo o produto \"Fleece Jacket\" na página",
+        "E o ícone do carrinho não mostra número"
+      ]
+    },
+    {
+      "titulo": "Onesie adicionado pelo catálogo aparece no carrinho e é removido por ele",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09",
+        "CA10",
+        "CA11"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Onesie\"",
+        "Quando abro o carrinho",
+        "Então estou na página \"carrinho\"",
+        "E vejo 1 produtos na página",
+        "E vejo o produto \"Onesie\" na página",
+        "E a descrição do produto \"Onesie\" aparece",
+        "E o preço do produto \"Onesie\" é \"$7.99\"",
+        "Quando clico em \"Remove\" no produto \"Onesie\"",
+        "Então não vejo o produto \"Onesie\" na página",
+        "E o ícone do carrinho não mostra número"
+      ]
+    },
+    {
+      "titulo": "Red T-Shirt adicionada pelo catálogo aparece no carrinho e é removida por ele",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09",
+        "CA10",
+        "CA11"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Red T-Shirt\"",
+        "Quando abro o carrinho",
+        "Então estou na página \"carrinho\"",
+        "E vejo 1 produtos na página",
+        "E vejo o produto \"Red T-Shirt\" na página",
+        "E a descrição do produto \"Red T-Shirt\" aparece",
+        "E o preço do produto \"Red T-Shirt\" é \"$15.99\"",
+        "Quando clico em \"Remove\" no produto \"Red T-Shirt\"",
+        "Então não vejo o produto \"Red T-Shirt\" na página",
+        "E o ícone do carrinho não mostra número"
+      ]
+    },
+    {
+      "titulo": "Backpack adicionada pelo detalhe entra no carrinho e o nome abre o detalhe dela",
+      "criterios": [
+        "CA07",
+        "CA10"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Backpack\" pelo nome",
+        "E clico em \"Add to cart\" no produto \"Backpack\"",
+        "Quando abro o carrinho",
+        "Então vejo 1 produtos na página",
+        "E vejo o produto \"Backpack\" na página",
+        "Quando abro o detalhe de \"Backpack\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Backpack\" na página",
+        "E o botão do produto \"Backpack\" é \"Remove\""
+      ]
+    },
+    {
+      "titulo": "Bike Light adicionada pelo detalhe entra no carrinho e o nome abre o detalhe dela",
+      "criterios": [
+        "CA07",
+        "CA10"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Bike Light\" pelo nome",
+        "E clico em \"Add to cart\" no produto \"Bike Light\"",
+        "Quando abro o carrinho",
+        "Então vejo 1 produtos na página",
+        "E vejo o produto \"Bike Light\" na página",
+        "Quando abro o detalhe de \"Bike Light\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Bike Light\" na página",
+        "E o botão do produto \"Bike Light\" é \"Remove\""
+      ]
+    },
+    {
+      "titulo": "Bolt T-Shirt adicionada pelo detalhe entra no carrinho e o nome abre o detalhe dela",
+      "criterios": [
+        "CA07",
+        "CA10"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Bolt T-Shirt\" pelo nome",
+        "E clico em \"Add to cart\" no produto \"Bolt T-Shirt\"",
+        "Quando abro o carrinho",
+        "Então vejo 1 produtos na página",
+        "E vejo o produto \"Bolt T-Shirt\" na página",
+        "Quando abro o detalhe de \"Bolt T-Shirt\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Bolt T-Shirt\" na página",
+        "E o botão do produto \"Bolt T-Shirt\" é \"Remove\""
+      ]
+    },
+    {
+      "titulo": "Fleece Jacket adicionada pelo detalhe entra no carrinho e o nome abre o detalhe dela",
+      "criterios": [
+        "CA07",
+        "CA10"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Fleece Jacket\" pelo nome",
+        "E clico em \"Add to cart\" no produto \"Fleece Jacket\"",
+        "Quando abro o carrinho",
+        "Então vejo 1 produtos na página",
+        "E vejo o produto \"Fleece Jacket\" na página",
+        "Quando abro o detalhe de \"Fleece Jacket\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Fleece Jacket\" na página",
+        "E o botão do produto \"Fleece Jacket\" é \"Remove\""
+      ]
+    },
+    {
+      "titulo": "Onesie adicionado pelo detalhe entra no carrinho e o nome abre o detalhe dele",
+      "criterios": [
+        "CA07",
+        "CA10"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Onesie\" pelo nome",
+        "E clico em \"Add to cart\" no produto \"Onesie\"",
+        "Quando abro o carrinho",
+        "Então vejo 1 produtos na página",
+        "E vejo o produto \"Onesie\" na página",
+        "Quando abro o detalhe de \"Onesie\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Onesie\" na página",
+        "E o botão do produto \"Onesie\" é \"Remove\""
+      ]
+    },
+    {
+      "titulo": "Red T-Shirt adicionada pelo detalhe entra no carrinho e o nome abre o detalhe dela",
+      "criterios": [
+        "CA07",
+        "CA10"
+      ],
+      "passos": [
+        "Dado abro o detalhe de \"Red T-Shirt\" pelo nome",
+        "E clico em \"Add to cart\" no produto \"Red T-Shirt\"",
+        "Quando abro o carrinho",
+        "Então vejo 1 produtos na página",
+        "E vejo o produto \"Red T-Shirt\" na página",
+        "Quando abro o detalhe de \"Red T-Shirt\" pelo nome",
+        "Então estou na página \"detalhe do produto\"",
+        "E vejo o produto \"Red T-Shirt\" na página",
+        "E o botão do produto \"Red T-Shirt\" é \"Remove\""
+      ]
+    },
+    {
+      "titulo": "Ícone acompanha a quantidade até os seis produtos",
+      "criterios": [
+        "CA07",
+        "CA09",
+        "CA10"
+      ],
+      "passos": [
+        "Dado o ícone do carrinho não mostra número",
+        "Quando clico em \"Add to cart\" no produto \"Backpack\"",
+        "Então o ícone do carrinho mostra 1",
+        "Quando clico em \"Add to cart\" no produto \"Bike Light\"",
+        "Então o ícone do carrinho mostra 2",
+        "Quando clico em \"Add to cart\" no produto \"Bolt T-Shirt\"",
+        "Então o ícone do carrinho mostra 3",
+        "Quando clico em \"Add to cart\" no produto \"Fleece Jacket\"",
+        "Então o ícone do carrinho mostra 4",
+        "Quando clico em \"Add to cart\" no produto \"Onesie\"",
+        "Então o ícone do carrinho mostra 5",
+        "Quando clico em \"Add to cart\" no produto \"Red T-Shirt\"",
+        "Então o ícone do carrinho mostra 6",
+        "Quando abro o carrinho",
+        "Então vejo 6 produtos na página"
+      ]
+    },
+    {
+      "titulo": "Remover um produto pelo carrinho mantém os outros",
+      "criterios": [
+        "CA08",
+        "CA09",
+        "CA10"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E clico em \"Add to cart\" no produto \"Bolt T-Shirt\"",
+        "E clico em \"Add to cart\" no produto \"Onesie\"",
+        "E abro o carrinho",
+        "Quando clico em \"Remove\" no produto \"Bolt T-Shirt\"",
+        "Então vejo 2 produtos na página",
+        "E não vejo o produto \"Bolt T-Shirt\" na página",
+        "E vejo o produto \"Backpack\" na página",
+        "E vejo o produto \"Onesie\" na página",
+        "E o ícone do carrinho mostra 2"
+      ]
+    },
+    {
+      "titulo": "Remover um produto pelo catálogo mantém os outros",
+      "criterios": [
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Bike Light\"",
+        "E clico em \"Add to cart\" no produto \"Fleece Jacket\"",
+        "Quando clico em \"Remove\" no produto \"Bike Light\"",
+        "Então o botão do produto \"Bike Light\" é \"Add to cart\"",
+        "E o botão do produto \"Fleece Jacket\" é \"Remove\"",
+        "E o ícone do carrinho mostra 1",
+        "Quando abro o carrinho",
+        "Então vejo o produto \"Fleece Jacket\" na página",
+        "E não vejo o produto \"Bike Light\" na página"
+      ]
+    },
+    {
+      "titulo": "Produto adicionado pelo catálogo pode ser removido pelo detalhe e o catálogo reflete a remoção",
+      "criterios": [
+        "CA07",
+        "CA08",
+        "CA09"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "Quando abro o detalhe de \"Backpack\" pelo nome",
+        "Então o botão do produto \"Backpack\" é \"Remove\"",
+        "Quando clico em \"Remove\" no produto \"Backpack\"",
+        "E clico em \"Back to products\"",
+        "Então o botão do produto \"Backpack\" é \"Add to cart\"",
+        "E o ícone do carrinho não mostra número"
+      ]
+    },
+    {
+      "titulo": "Continue Shopping volta ao catálogo e mantém os produtos",
+      "criterios": [
+        "CA12",
+        "CA09"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E clico em \"Add to cart\" no produto \"Onesie\"",
+        "E abro o carrinho",
+        "Quando clico em \"Continue Shopping\"",
+        "Então estou na página \"catálogo\"",
+        "E o ícone do carrinho mostra 2",
+        "E o botão do produto \"Backpack\" é \"Remove\"",
+        "E o botão do produto \"Onesie\" é \"Remove\"",
+        "Quando abro o carrinho",
+        "Então vejo 2 produtos na página",
+        "E vejo o produto \"Backpack\" na página",
+        "E vejo o produto \"Onesie\" na página"
+      ]
+    },
+    {
+      "titulo": "Campos do checkout mantêm os valores digitados",
+      "criterios": [
+        "CA13"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "Quando clico em \"Checkout\"",
+        "Então estou na página \"dados do checkout\"",
+        "Quando preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "Então o campo \"nome\" contém \"Maria\"",
+        "E o campo \"sobrenome\" contém \"Silva\"",
+        "E o campo \"CEP\" contém \"01310-100\""
+      ]
+    },
+    {
+      "titulo": "Três campos preenchidos abrem o resumo",
+      "criterios": [
+        "CA15"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "Quando clico em \"Continue\"",
+        "Então estou na página \"resumo da compra\"",
+        "E não vejo mensagem de erro"
+      ]
+    },
+    {
+      "titulo": "Continuar com todos os campos vazios pede o nome",
+      "criterios": [
+        "CA14"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "Quando clico em \"Continue\"",
+        "Então estou na página \"dados do checkout\"",
+        "E vejo a mensagem \"Error: First Name is required\""
+      ]
+    },
+    {
+      "titulo": "Continuar sem o nome",
+      "criterios": [
+        "CA14"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "Quando clico em \"Continue\"",
+        "Então estou na página \"dados do checkout\"",
+        "E vejo a mensagem \"Error: First Name is required\""
+      ]
+    },
+    {
+      "titulo": "Continuar sem o sobrenome",
+      "criterios": [
+        "CA14"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "Quando clico em \"Continue\"",
+        "Então estou na página \"dados do checkout\"",
+        "E vejo a mensagem \"Error: Last Name is required\""
+      ]
+    },
+    {
+      "titulo": "Continuar sem o CEP",
+      "criterios": [
+        "CA14"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "Quando clico em \"Continue\"",
+        "Então estou na página \"dados do checkout\"",
+        "E vejo a mensagem \"Error: Postal Code is required\""
+      ]
+    },
+    {
+      "titulo": "Só o nome preenchido pede o sobrenome antes do CEP",
+      "criterios": [
+        "CA14"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "Quando clico em \"Continue\"",
+        "Então estou na página \"dados do checkout\"",
+        "E vejo a mensagem \"Error: Last Name is required\""
+      ]
+    },
+    {
+      "titulo": "Só o sobrenome preenchido pede o nome antes do CEP",
+      "criterios": [
+        "CA14"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "Quando clico em \"Continue\"",
+        "Então estou na página \"dados do checkout\"",
+        "E vejo a mensagem \"Error: First Name is required\""
+      ]
+    },
+    {
+      "titulo": "Só o CEP preenchido pede o nome antes do sobrenome",
+      "criterios": [
+        "CA14"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "Quando clico em \"Continue\"",
+        "Então estou na página \"dados do checkout\"",
+        "E vejo a mensagem \"Error: First Name is required\""
+      ]
+    },
+    {
+      "titulo": "Preencher os campos depois do erro permite continuar",
+      "criterios": [
+        "CA14",
+        "CA15"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E clico em \"Continue\"",
+        "E vejo a mensagem \"Error: First Name is required\"",
+        "Quando preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "E clico em \"Continue\"",
+        "Então estou na página \"resumo da compra\""
+      ]
+    },
+    {
+      "titulo": "Resumo com um produto arredonda o imposto de 2.3992 para 2.40",
+      "criterios": [
+        "CA11",
+        "CA16"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "Quando clico em \"Continue\"",
+        "Então vejo 1 produtos na página",
+        "E vejo o produto \"Backpack\" na página",
+        "E o preço do produto \"Backpack\" é \"$29.99\"",
+        "E a soma dos produtos é \"$29.99\"",
+        "E o imposto é \"$2.40\"",
+        "E o total é \"$32.39\""
+      ]
+    },
+    {
+      "titulo": "Resumo com os seis produtos mostra preços, soma, imposto e total",
+      "criterios": [
+        "CA11",
+        "CA16"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E clico em \"Add to cart\" no produto \"Bike Light\"",
+        "E clico em \"Add to cart\" no produto \"Bolt T-Shirt\"",
+        "E clico em \"Add to cart\" no produto \"Fleece Jacket\"",
+        "E clico em \"Add to cart\" no produto \"Onesie\"",
+        "E clico em \"Add to cart\" no produto \"Red T-Shirt\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "Quando clico em \"Continue\"",
+        "Então vejo 6 produtos na página",
+        "E o preço do produto \"Backpack\" é \"$29.99\"",
+        "E o preço do produto \"Bike Light\" é \"$9.99\"",
+        "E o preço do produto \"Bolt T-Shirt\" é \"$15.99\"",
+        "E o preço do produto \"Fleece Jacket\" é \"$49.99\"",
+        "E o preço do produto \"Onesie\" é \"$7.99\"",
+        "E o preço do produto \"Red T-Shirt\" é \"$15.99\"",
+        "E a soma dos produtos é \"$129.94\"",
+        "E o imposto é \"$10.40\"",
+        "E o total é \"$140.34\""
+      ]
+    },
+    {
+      "titulo": "Resumo não inclui produto removido do carrinho",
+      "criterios": [
+        "CA08",
+        "CA16"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E clico em \"Add to cart\" no produto \"Bike Light\"",
+        "E clico em \"Add to cart\" no produto \"Fleece Jacket\"",
+        "E abro o carrinho",
+        "E clico em \"Remove\" no produto \"Fleece Jacket\"",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "Quando clico em \"Continue\"",
+        "Então vejo 2 produtos na página",
+        "E vejo o produto \"Backpack\" na página",
+        "E vejo o produto \"Bike Light\" na página",
+        "E não vejo o produto \"Fleece Jacket\" na página",
+        "E a soma dos produtos é \"$39.98\"",
+        "E o imposto é \"$3.20\"",
+        "E o total é \"$43.18\""
+      ]
+    },
+    {
+      "titulo": "Cancel nos dados do checkout volta ao carrinho com os produtos",
+      "criterios": [
+        "CA17"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Bike Light\"",
+        "E clico em \"Add to cart\" no produto \"Onesie\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "Quando clico em \"Cancel\"",
+        "Então estou na página \"carrinho\"",
+        "E vejo 2 produtos na página",
+        "E vejo o produto \"Bike Light\" na página",
+        "E vejo o produto \"Onesie\" na página",
+        "E o ícone do carrinho mostra 2"
+      ]
+    },
+    {
+      "titulo": "Cancel no resumo volta ao catálogo com os produtos no carrinho",
+      "criterios": [
+        "CA17"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Bike Light\"",
+        "E clico em \"Add to cart\" no produto \"Onesie\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "E clico em \"Continue\"",
+        "E estou na página \"resumo da compra\"",
+        "Quando clico em \"Cancel\"",
+        "Então estou na página \"catálogo\"",
+        "E o ícone do carrinho mostra 2",
+        "Quando abro o carrinho",
+        "Então vejo 2 produtos na página",
+        "E vejo o produto \"Bike Light\" na página",
+        "E vejo o produto \"Onesie\" na página"
+      ]
+    },
+    {
+      "titulo": "Finish conclui a compra e esvazia o carrinho",
+      "criterios": [
+        "CA18",
+        "CA09"
+      ],
+      "passos": [
+        "Dado clico em \"Add to cart\" no produto \"Backpack\"",
+        "E clico em \"Add to cart\" no produto \"Bike Light\"",
+        "E abro o carrinho",
+        "E clico em \"Checkout\"",
+        "E preencho o campo \"nome\" com \"Maria\"",
+        "E preencho o campo \"sobrenome\" com \"Silva\"",
+        "E preencho o campo \"CEP\" com \"01310-100\"",
+        "E clico em \"Continue\"",
+        "Quando clico em \"Finish\"",
+        "Então estou na página \"confirmação\"",
+        "E vejo a mensagem \"Thank you for your order!\"",
+        "E o ícone do carrinho não mostra número",
+        "Quando abro o carrinho",
+        "Então vejo 0 produtos na página",
+        "Quando clico em \"Continue Shopping\"",
+        "Então o botão do produto \"Backpack\" é \"Add to cart\"",
+        "E o botão do produto \"Bike Light\" é \"Add to cart\""
+      ]
+    },
+    {
+      "titulo": "About aponta para o site institucional",
+      "criterios": [
+        "CA19"
+      ],
+      "passos": [
+        "Dado estou na página \"catálogo\"",
+        "Então o item \"About\" do menu aponta para o site institucional"
+      ]
+    }
+  ],
+  "duvidas": [
+    "O cliente pode iniciar ou concluir o checkout com o carrinho vazio? Se não, o que deve acontecer (botão desabilitado, mensagem)?",
+    "Ao recarregar a página, os produtos do carrinho devem ser mantidos? E ao sair e entrar de novo na conta?",
+    "A ordenação escolhida deve ser mantida ao voltar do detalhe ou do carrinho e ao recarregar o catálogo, ou ele volta para A a Z?",
+    "Um campo do checkout preenchido só com espaços conta como vazio?",
+    "O CEP tem formato, tamanho ou caracteres obrigatórios? Nome e sobrenome têm limite de tamanho ou restrição de caracteres?",
+    "Os valores digitados no checkout devem permanecer depois de uma mensagem de erro, depois de \"Cancel\" ou ao recarregar a página?",
+    "Quando a mensagem de erro deve sumir: ao corrigir o campo, ao fechar a mensagem ou só ao clicar em \"Continue\" de novo?",
+    "Quais são os textos corretos das descrições? Os critérios só permitem verificar que elas aparecem, não que são do produto certo.",
+    "O resumo da compra deve mostrar também a descrição dos produtos, e o nome deve abrir o detalhe? O CA16 não especifica.",
+    "Qual é a regra de arredondamento do imposto quando há empate exato de meio centavo? Com os preços atuais isso não ocorre, mas pode ocorrer se eles mudarem.",
+    "Qual é o endereço exato do site institucional, e \"About\" deve abrir na mesma aba ou em uma nova?",
+    "O que deve acontecer se o cliente acessar as páginas de checkout diretamente pelo endereço ou usar o botão voltar do navegador depois de concluir a compra?"
+  ]
+}
